@@ -18,10 +18,15 @@ Branch: `casual-style` on github.com/8s9nfnv265-debug/Handy
 
 ## What you do (no Terminal needed)
 
+0. **Start the build (one time, about 1 minute of clicks).** GitHub turns off automatic builds on forks, and only you can turn them on.
+   - Open github.com/8s9nfnv265-debug/Handy and click the **Actions** tab.
+   - Click the green **I understand my workflows, go ahead and enable them** button.
+   - In the left list, click **Build Test**, then **Run workflow** on the right.
+   - Set the branch to **casual-style** and click the green **Run workflow** button.
+   - The build takes about 20–40 minutes.
 1. **Download the app.**
    - Open github.com/8s9nfnv265-debug/Handy → **Actions** → **Build Test**, and open the newest run.
    - When it's green, download `handy-casual-aarch64-apple-darwin` under **Artifacts**.
-   - If the Actions tab asks you to enable workflows, click the green button, then tell Claude to start the build.
 2. **Install it.** Unzip the download, open the `.dmg`, and drag Handy to Applications. If you already have official Handy installed, quit it first.
 3. **Open it the first time.** The app is unsigned, so macOS blocks it.
    - Try to open it once and close the warning.
