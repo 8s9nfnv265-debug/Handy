@@ -19,7 +19,8 @@
     "postProcessing": "Naverwerking",
     "history": "Geschiedenis",
     "debug": "Probleemoplossing",
-    "about": "Over Handy"
+    "about": "Over Handy",
+    "style": "Style"
   },
   "onboarding": {
     "customModelDescription": "Niet officieel ondersteund",
@@ -348,6 +349,10 @@
           "transcribe_with_post_process": {
             "name": "Sneltoets voor naverwerking",
             "description": "Optioneel: Een specifieke sneltoets die altijd AI-naverwerking toepast op je transcriptie."
+          },
+          "toggle_casual": {
+            "name": "Casual Style Shortcut",
+            "description": "Switches between Auto and casual in every app."
           }
         },
         "errors": {
@@ -900,6 +905,21 @@
           "details": "Handy's lokale spraak-naar-tekst is gebouwd op transcribe.cpp en ggml. Met dank aan het geweldige werk van Georgi Gerganov en alle bijdragers."
         }
       }
+    },
+    "style": {
+      "title": "Dictation Style",
+      "everywhere": {
+        "label": "Casual Everywhere",
+        "description": "On: every dictation comes out casual. Off (Auto): casual only in the apps below, formal everywhere else."
+      },
+      "apps": {
+        "title": "Casual Apps",
+        "add": "Add App",
+        "description": "In Auto mode, dictation into these apps is always casual. Pick from the apps open right now.",
+        "placeholder": "Choose an open app",
+        "empty": "No apps yet. Discord and Telegram are added by default.",
+        "remove": "Remove"
+      }
     }
   },
   "footer": {
@@ -984,7 +1004,9 @@
   "overlay": {
     "transcribing": "Transcriberen...",
     "processing": "Verwerken...",
-    "loadingModel": "Model laden..."
+    "loadingModel": "Model laden...",
+    "styleCasual": "Casual",
+    "styleFormal": "Formal"
   },
   "secureInput": {
     "blockedWithCulprit_one": "{{name}} blokkeert mogelijk 1 sneltoets",

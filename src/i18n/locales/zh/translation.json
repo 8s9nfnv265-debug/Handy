@@ -19,7 +19,8 @@
     "postProcessing": "后处理",
     "history": "历史记录",
     "debug": "调试",
-    "about": "关于"
+    "about": "关于",
+    "style": "Style"
   },
   "onboarding": {
     "customModelDescription": "非官方支持",
@@ -348,6 +349,10 @@
           "transcribe_with_post_process": {
             "name": "后处理快捷键",
             "description": "可选：一个专用快捷键，始终对您的转录应用 AI 后处理。"
+          },
+          "toggle_casual": {
+            "name": "Casual Style Shortcut",
+            "description": "Switches between Auto and casual in every app."
           }
         },
         "errors": {
@@ -900,6 +905,21 @@
           "details": "Handy 使用 ggml 进行快速的本地语音转文字处理。感谢 Georgi Gerganov 和贡献者们的出色工作。"
         }
       }
+    },
+    "style": {
+      "title": "Dictation Style",
+      "everywhere": {
+        "label": "Casual Everywhere",
+        "description": "On: every dictation comes out casual. Off (Auto): casual only in the apps below, formal everywhere else."
+      },
+      "apps": {
+        "title": "Casual Apps",
+        "add": "Add App",
+        "description": "In Auto mode, dictation into these apps is always casual. Pick from the apps open right now.",
+        "placeholder": "Choose an open app",
+        "empty": "No apps yet. Discord and Telegram are added by default.",
+        "remove": "Remove"
+      }
     }
   },
   "footer": {
@@ -984,7 +1004,9 @@
   "overlay": {
     "transcribing": "正在转录...",
     "processing": "处理中...",
-    "loadingModel": "正在加载模型..."
+    "loadingModel": "正在加载模型...",
+    "styleCasual": "Casual",
+    "styleFormal": "Formal"
   },
   "secureInput": {
     "blockedWithCulprit_one": "{{name}} 可能正在阻止 1 个快捷键",

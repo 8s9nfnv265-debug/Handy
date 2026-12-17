@@ -19,7 +19,8 @@
     "postProcessing": "Հետմշակում",
     "history": "Պատմություն",
     "debug": "Վրիպազերծում",
-    "about": "Ծրագրի մասին"
+    "about": "Ծրագրի մասին",
+    "style": "Style"
   },
   "onboarding": {
     "customModelDescription": "Պաշտոնապես չի աջակցվում",
@@ -348,6 +349,10 @@
           "transcribe_with_post_process": {
             "name": "Հետմշակման արագ ստեղն",
             "description": "Ընտրովի՝ առանձին արագ ստեղն, որը միշտ կատարում է ձեր տառադարձման ԱԲ հետմշակումը։"
+          },
+          "toggle_casual": {
+            "name": "Casual Style Shortcut",
+            "description": "Switches between Auto and casual in every app."
           }
         },
         "errors": {
@@ -900,6 +905,21 @@
           "details": "Handy-ի տեղային խոսքից տեքստ փոխակերպումը կառուցված է transcribe.cpp-ի և ggml-ի վրա։ Շնորհակալություն Գեորգի Գերգանովին և մշակման մասնակիցներին՝ հրաշալի աշխատանքի համար։"
         }
       }
+    },
+    "style": {
+      "title": "Dictation Style",
+      "everywhere": {
+        "label": "Casual Everywhere",
+        "description": "On: every dictation comes out casual. Off (Auto): casual only in the apps below, formal everywhere else."
+      },
+      "apps": {
+        "title": "Casual Apps",
+        "add": "Add App",
+        "description": "In Auto mode, dictation into these apps is always casual. Pick from the apps open right now.",
+        "placeholder": "Choose an open app",
+        "empty": "No apps yet. Discord and Telegram are added by default.",
+        "remove": "Remove"
+      }
     }
   },
   "footer": {
@@ -984,7 +1004,9 @@
   "overlay": {
     "transcribing": "Տառադարձվում է…",
     "processing": "Մշակվում է…",
-    "loadingModel": "Բեռնվում է մոդելը…"
+    "loadingModel": "Բեռնվում է մոդելը…",
+    "styleCasual": "Casual",
+    "styleFormal": "Formal"
   },
   "secureInput": {
     "blockedWithCulprit_one": "{{name}}-ը կարող է արգելափակել 1 դյուրանցում",

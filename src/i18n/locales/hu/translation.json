@@ -19,7 +19,8 @@
     "postProcessing": "Utófeldolgozás",
     "history": "Előzmények",
     "debug": "Hibakeresés",
-    "about": "Névjegy"
+    "about": "Névjegy",
+    "style": "Style"
   },
   "onboarding": {
     "customModelDescription": "Hivatalosan nem támogatott",
@@ -348,6 +349,10 @@
           "transcribe_with_post_process": {
             "name": "Utófeldolgozás billentyűparancsa",
             "description": "Opcionális: külön billentyűparancs, amely az átiratra mindig AI-alapú utófeldolgozást alkalmaz."
+          },
+          "toggle_casual": {
+            "name": "Casual Style Shortcut",
+            "description": "Switches between Auto and casual in every app."
           }
         },
         "errors": {
@@ -900,6 +905,21 @@
           "details": "A Handy helyi beszédfelismerése a transcribe.cpp-re és a ggml-re épül. Köszönet Georgi Gerganov és a közreműködők csodálatos munkájáért."
         }
       }
+    },
+    "style": {
+      "title": "Dictation Style",
+      "everywhere": {
+        "label": "Casual Everywhere",
+        "description": "On: every dictation comes out casual. Off (Auto): casual only in the apps below, formal everywhere else."
+      },
+      "apps": {
+        "title": "Casual Apps",
+        "add": "Add App",
+        "description": "In Auto mode, dictation into these apps is always casual. Pick from the apps open right now.",
+        "placeholder": "Choose an open app",
+        "empty": "No apps yet. Discord and Telegram are added by default.",
+        "remove": "Remove"
+      }
     }
   },
   "footer": {
@@ -984,7 +1004,9 @@
   "overlay": {
     "transcribing": "Átírás...",
     "processing": "Feldolgozás...",
-    "loadingModel": "Modell betöltése..."
+    "loadingModel": "Modell betöltése...",
+    "styleCasual": "Casual",
+    "styleFormal": "Formal"
   },
   "secureInput": {
     "blockedWithCulprit_one": "{{name}} 1 billentyűparancsot blokkolhat",

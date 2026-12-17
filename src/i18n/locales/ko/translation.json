@@ -19,7 +19,8 @@
     "postProcessing": "후처리",
     "history": "히스토리",
     "debug": "디버그",
-    "about": "정보"
+    "about": "정보",
+    "style": "Style"
   },
   "onboarding": {
     "customModelDescription": "공식 지원되지 않음",
@@ -348,6 +349,10 @@
           "transcribe_with_post_process": {
             "name": "후처리 단축키",
             "description": "선택 사항: 항상 AI 후처리를 적용하는 전용 단축키입니다."
+          },
+          "toggle_casual": {
+            "name": "Casual Style Shortcut",
+            "description": "Switches between Auto and casual in every app."
           }
         },
         "errors": {
@@ -900,6 +905,21 @@
           "details": "Handy는 빠르고 로컬 음성-텍스트 처리를 위해 ggml를 사용합니다. Georgi Gerganov와 기여자들의 놀라운 작업에 감사드립니다."
         }
       }
+    },
+    "style": {
+      "title": "Dictation Style",
+      "everywhere": {
+        "label": "Casual Everywhere",
+        "description": "On: every dictation comes out casual. Off (Auto): casual only in the apps below, formal everywhere else."
+      },
+      "apps": {
+        "title": "Casual Apps",
+        "add": "Add App",
+        "description": "In Auto mode, dictation into these apps is always casual. Pick from the apps open right now.",
+        "placeholder": "Choose an open app",
+        "empty": "No apps yet. Discord and Telegram are added by default.",
+        "remove": "Remove"
+      }
     }
   },
   "footer": {
@@ -984,7 +1004,9 @@
   "overlay": {
     "transcribing": "텍스트로 변환 중...",
     "processing": "처리 중...",
-    "loadingModel": "모델 로딩 중..."
+    "loadingModel": "모델 로딩 중...",
+    "styleCasual": "Casual",
+    "styleFormal": "Formal"
   },
   "secureInput": {
     "blockedWithCulprit_one": "{{name}}이(가) 단축키 1개를 차단하고 있을 수 있습니다",

@@ -777,6 +777,13 @@ pub fn change_overlay_style_setting(app: AppHandle, style: String) -> Result<(),
     // Reposition in case the window needs to re-center for the new style.
     crate::utils::update_overlay_position(&app);
 
+    // The fork's idle pill is always on screen unless the overlay is off.
+    if parsed == OverlayStyle::None {
+        crate::overlay::hide_idle_pill(&app);
+    } else {
+        crate::overlay::show_idle_pill(&app);
+    }
+
     Ok(())
 }
 

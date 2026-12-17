@@ -2,6 +2,8 @@ import { create } from "zustand";
 import { subscribeWithSelector } from "zustand/middleware";
 import { listen } from "@tauri-apps/api/event";
 import type {
+  StyleApp,
+  StyleMode,
   AppSettings as Settings,
   AudioDevice,
   PostProcessApiFormat,
@@ -88,6 +90,8 @@ const DEFAULT_AUDIO_DEVICE: AudioDevice = {
 const settingUpdaters: {
   [K in keyof Settings]?: (value: Settings[K]) => Promise<unknown>;
 } = {
+  style_mode: (value) => commands.setStyleMode(value as StyleMode),
+  casual_apps: (value) => commands.setCasualApps(value as StyleApp[]),
   always_on_microphone: (value) =>
     commands.updateMicrophoneMode(value as boolean),
   audio_feedback: (value) =>

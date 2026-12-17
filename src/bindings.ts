@@ -1057,6 +1057,34 @@ async dismissNotice(source: NoticeSource, code: NoticeCode) : Promise<void> {
  */
 async dismissOverlayNotice() : Promise<void> {
     await TAURI_INVOKE("dismiss_overlay_notice");
+},
+/**
+ * Whether the next dictation would be casual.
+ */
+async getCasualStyleActive() : Promise<boolean> {
+    return await TAURI_INVOKE("get_casual_style_active");
+},
+async setStyleMode(mode: StyleMode) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("set_style_mode", { mode }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async setCasualApps(apps: StyleApp[]) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("set_casual_apps", { apps }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Apps that are open right now, for the "add app" picker (macOS only).
+ */
+async listRunningApps() : Promise<StyleApp[]> {
+    return await TAURI_INVOKE("list_running_apps");
 }
 }
 
@@ -1176,7 +1204,15 @@ language_detection_window_secs?: number;
  * not gated on this — that follows model capability. Migrated from the old
  * `overlay_position` (position `none` → style `None`).
  */
-overlay_style?: OverlayStyle }
+overlay_style?: OverlayStyle; 
+/**
+ * Auto (casual only in `casual_apps`) or casual everywhere.
+ */
+style_mode?: StyleMode; 
+/**
+ * Apps where dictation comes out casual in Auto mode.
+ */
+casual_apps?: StyleApp[] }
 export type AudioDevice = { index: string; name: string; is_default: boolean }
 export type AutoSubmitKey = "enter" | "ctrl_enter" | "cmd_enter"
 export type AutoUnavailableReason = 
@@ -1471,6 +1507,22 @@ export type ShortcutActivation =
  * (`hold_threshold_ms`).
  */
 "hold_or_toggle"
+/**
+ * An app on the casual list, identified by its macOS bundle ID.
+ */
+export type StyleApp = { bundle_id: string; name: string }
+/**
+ * How the dictation style is chosen (see `casual_style`).
+ */
+export type StyleMode = 
+/**
+ * Casual in the apps on the casual list, formal everywhere else.
+ */
+"auto" | 
+/**
+ * Casual in every app.
+ */
+"casual_everywhere"
 export type ShortcutBinding = { id: string; name: string; description: string; default_binding: string; current_binding: string }
 export type SoundTheme = "marimba" | "pop" | "custom"
 /**

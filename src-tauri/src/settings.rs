@@ -87,6 +87,24 @@ pub struct ShortcutBinding {
     pub current_binding: String,
 }
 
+/// How the dictation style is chosen (see `casual_style`).
+#[derive(Serialize, Deserialize, Debug, Clone, Copy, Default, PartialEq, Eq, Type)]
+#[serde(rename_all = "snake_case")]
+pub enum StyleMode {
+    /// Casual in the apps on the casual list, formal everywhere else.
+    #[default]
+    Auto,
+    /// Casual in every app.
+    CasualEverywhere,
+}
+
+/// An app on the casual list, identified by its macOS bundle ID.
+#[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq, Type)]
+pub struct StyleApp {
+    pub bundle_id: String,
+    pub name: String,
+}
+
 #[derive(Serialize, Deserialize, Debug, Clone, Type)]
 pub struct LLMPrompt {
     pub id: String,
@@ -572,6 +590,12 @@ pub struct AppSettings {
     /// `overlay_position` (position `none` → style `None`).
     #[serde(default = "default_overlay_style")]
     pub overlay_style: OverlayStyle,
+    /// Auto (casual only in `casual_apps`) or casual everywhere.
+    #[serde(default)]
+    pub style_mode: StyleMode,
+    /// Apps where dictation comes out casual in Auto mode.
+    #[serde(default = "crate::casual_style::default_casual_apps")]
+    pub casual_apps: Vec<StyleApp>,
 }
 
 fn default_model() -> String {
@@ -998,6 +1022,16 @@ pub fn get_default_settings() -> AppSettings {
         },
     );
     bindings.insert(
+        "toggle_casual".to_string(),
+        ShortcutBinding {
+            id: "toggle_casual".to_string(),
+            name: "Toggle Casual Style".to_string(),
+            description: "Switches between Auto and casual in every app.".to_string(),
+            default_binding: "ctrl+option+c".to_string(),
+            current_binding: "ctrl+option+c".to_string(),
+        },
+    );
+    bindings.insert(
         "cancel".to_string(),
         ShortcutBinding {
             id: "cancel".to_string(),
@@ -1076,6 +1110,8 @@ pub fn get_default_settings() -> AppSettings {
         language_detection: LanguageDetectionMode::default(),
         language_detection_window_secs: default_language_detection_window_secs(),
         overlay_style: default_overlay_style(),
+        style_mode: StyleMode::default(),
+        casual_apps: crate::casual_style::default_casual_apps(),
     }
 }
 
@@ -1473,7 +1509,11 @@ pub fn update_checks_forced_disabled() -> bool {
     use std::sync::OnceLock;
     static IS_UPDATER_DISABLED: OnceLock<bool> = OnceLock::new();
     *IS_UPDATER_DISABLED
-        .get_or_init(|| utils::env_flag_enabled("HANDY_DISABLE_UPDATER") || !self_update_possible())
+        // This fork never self-updates: an official release would replace it.
+        .get_or_init(|| {
+            let _ = utils::env_flag_enabled("HANDY_DISABLE_UPDATER") || !self_update_possible();
+            true
+        })
 }
 
 /// Effective updater state: the user's stored preference, overridden to `false`

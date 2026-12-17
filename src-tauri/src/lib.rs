@@ -4,6 +4,7 @@ mod apple_intelligence;
 mod audio_feedback;
 pub mod audio_toolkit;
 mod autostart;
+mod casual_style;
 mod catalog;
 mod chinese_script;
 pub mod cli;
@@ -394,8 +395,11 @@ fn initialize_core_logic(app_handle: &AppHandle) {
         settings::get_settings(app_handle).autostart_enabled,
     );
 
-    // Create the recording overlay window (hidden by default)
+    // Create the recording overlay window, then show the always-visible idle
+    // pill and start tracking casual vs formal style.
     utils::create_recording_overlay(app_handle);
+    casual_style::init(app_handle);
+    overlay::show_idle_pill(app_handle);
 }
 
 #[tauri::command]
@@ -737,6 +741,10 @@ pub fn run(cli_args: CliArgs) {
             shortcut::resume_all_bindings,
             shortcut::change_mute_while_recording_setting,
             shortcut::change_append_trailing_space_setting,
+            casual_style::get_casual_style_active,
+            casual_style::set_style_mode,
+            casual_style::set_casual_apps,
+            casual_style::list_running_apps,
             shortcut::change_lazy_stream_close_setting,
             shortcut::change_vad_enabled_setting,
             shortcut::change_long_form_chunking_setting,

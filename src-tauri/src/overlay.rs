@@ -75,13 +75,15 @@ fn notice_state(session_is_live: bool) -> &'static str {
     }
 }
 
-/// Overlay window size (logical) for a given UI state.
+/// Overlay window size (logical) for a given UI state. This fork always uses
+/// the compact pill, never the larger live-text panel.
 fn overlay_dimensions(state: &str) -> (f64, f64) {
-    if is_live_state(state) {
-        (OVERLAY_STREAM_WIDTH, OVERLAY_STREAM_HEIGHT)
-    } else {
-        (OVERLAY_WIDTH, OVERLAY_HEIGHT)
-    }
+    let _ = (
+        is_live_state(state),
+        OVERLAY_STREAM_WIDTH,
+        OVERLAY_STREAM_HEIGHT,
+    );
+    (OVERLAY_WIDTH, OVERLAY_HEIGHT)
 }
 
 static LAST_MIC_LEVEL_EMIT: AtomicU64 = AtomicU64::new(0);
@@ -606,6 +608,9 @@ fn show_overlay_state_on_main(app_handle: &AppHandle, state: &str) {
 
             let show_started = std::time::Instant::now();
             let _ = overlay_window.show();
+            // The idle pill lets clicks through; a session needs them for the
+            // cancel button.
+            let _ = overlay_window.set_ignore_cursor_events(false);
             let show_elapsed = show_started.elapsed();
 
             // On Windows, aggressively re-assert "topmost" in the native Z-order after showing
@@ -656,6 +661,7 @@ pub fn show_recording_overlay(app_handle: &AppHandle) {
 }
 
 /// Shows the larger streaming overlay that displays live transcription text
+#[allow(dead_code)] // unused in the fork: the pill never opens the live panel
 pub fn show_streaming_overlay(app_handle: &AppHandle) {
     show_overlay_state(app_handle, "streaming");
 }
@@ -777,6 +783,46 @@ static OVERLAY_SESSION_SHOWING: AtomicBool = AtomicBool::new(false);
 /// can't say: a model that doesn't stream gets the compact pill under Live too.
 static OVERLAY_SESSION_LIVE: AtomicBool = AtomicBool::new(false);
 
+/// Shows the always-visible idle pill: the overlay window at its resting
+/// position, drawn by the frontend as a small pill tinted by the dictation
+/// style. Clicks pass through it. Does nothing while the overlay is off.
+pub fn show_idle_pill(app_handle: &AppHandle) {
+    if settings::get_settings(app_handle).overlay_style == OverlayStyle::None {
+        return;
+    }
+    let handle = app_handle.clone();
+    let _ = app_handle.run_on_main_thread(move || {
+        let Some(window) = handle.get_webview_window("recording_overlay") else {
+            log::warn!("Idle pill: overlay window not found");
+            return;
+        };
+        if OVERLAY_SESSION_SHOWING.load(Ordering::SeqCst) {
+            return;
+        }
+        #[cfg(not(target_os = "windows"))]
+        {
+            let _ = window.set_size(tauri::Size::Logical(tauri::LogicalSize {
+                width: OVERLAY_WIDTH,
+                height: OVERLAY_HEIGHT,
+            }));
+            if let Some((x, y)) = calculate_overlay_position(&handle, OVERLAY_WIDTH, OVERLAY_HEIGHT)
+            {
+                let _ =
+                    window.set_position(tauri::Position::Logical(tauri::LogicalPosition { x, y }));
+            }
+        }
+        let _ = window.set_ignore_cursor_events(true);
+        let _ = window.show();
+    });
+}
+
+/// Hides the idle pill (when the user turns the overlay off).
+pub fn hide_idle_pill(app_handle: &AppHandle) {
+    if let Some(window) = app_handle.get_webview_window("recording_overlay") {
+        let _ = window.hide();
+    }
+}
+
 /// Hides the recording overlay window with fade-out animation
 pub fn hide_recording_overlay(app_handle: &AppHandle) {
     OVERLAY_SESSION_SHOWING.store(false, Ordering::SeqCst);
@@ -798,7 +844,13 @@ pub fn hide_recording_overlay(app_handle: &AppHandle) {
                 log::debug!("Skipping stale overlay hide: a newer session is showing the overlay");
                 return;
             }
-            let _ = window_clone.hide();
+            // The fork keeps the window up as the idle pill (the frontend
+            // draws it on `hide-overlay`), and lets clicks pass through it.
+            if OVERLAY_ENABLED.load(Ordering::Relaxed) {
+                let _ = window_clone.set_ignore_cursor_events(true);
+            } else {
+                let _ = window_clone.hide();
+            }
         });
     }
 }

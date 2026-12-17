@@ -43,9 +43,33 @@ const OVERLAY_FADE_MS = 300;
 // 13px padding on each side, the 16px badge and its 7px gap.
 const NOTICE_PILL_CHROME = 49;
 
+// Small microphone glyph used by the idle pill and the recording pill.
+const MicGlyph: React.FC<{ className?: string }> = ({ className }) => (
+  <svg className={className} viewBox="0 0 16 16" aria-hidden="true">
+    <rect
+      x="5.25"
+      y="1.5"
+      width="5.5"
+      height="8.5"
+      rx="2.75"
+      fill="currentColor"
+    />
+    <path
+      d="M3.25 7.5a4.75 4.75 0 0 0 9.5 0M8 12.25V14.5"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+    />
+  </svg>
+);
+
 const RecordingOverlay: React.FC = () => {
   const { t } = useTranslation();
   const [isVisible, setIsVisible] = useState(false);
+  // Whether the next (or current) dictation comes out in casual style. Tints
+  // the idle pill and the recording pill.
+  const [casual, setCasual] = useState(false);
   const [state, setState] = useState<OverlayState>("recording");
   // `Stream::play()` returning does not mean hardware callbacks are flowing.
   // Stay visually in an arming state until the backend processes the first
@@ -94,6 +118,26 @@ const RecordingOverlay: React.FC = () => {
 
   useEffect(() => {
     const setupEventListeners = async () => {
+      // Initial style and placement for the idle pill, before any session.
+      commands
+        .getCasualStyleActive()
+        .then(setCasual)
+        .catch(() => {});
+      commands
+        .getAppSettings()
+        .then((settings) => {
+          if (settings.status === "ok") {
+            setPosition(
+              settings.data.overlay_position === "top" ? "top" : "bottom",
+            );
+          }
+        })
+        .catch(() => {});
+      const unlistenStyle = await listen<boolean>(
+        "casual-style-changed",
+        (event) => setCasual(event.payload),
+      );
+
       const unlistenNotice = await listen<Notice>("overlay-notice", (event) => {
         clearTimeout(fadeTimerRef.current);
         setNotice(event.payload);
@@ -204,6 +248,7 @@ const RecordingOverlay: React.FC = () => {
       );
 
       return () => {
+        unlistenStyle();
         unlistenNotice();
         unlistenShow();
         unlistenHide();
@@ -263,7 +308,19 @@ const RecordingOverlay: React.FC = () => {
     );
   }, [noticeTitle, isVisible]);
 
-  if (!isVisible && !shownNotice) return null;
+  // Between sessions: the always-visible idle pill with a mic, tinted by style.
+  if (!isVisible && !shownNotice) {
+    return (
+      <div dir={direction} className={`ov-stage ${position}`}>
+        <div
+          className={`idle-pill ${casual ? "casual" : "formal"}`}
+          title={casual ? t("overlay.styleCasual") : t("overlay.styleFormal")}
+        >
+          <MicGlyph className="idle-mic" />
+        </div>
+      </div>
+    );
+  }
 
   // Re-pin when the user is within ~a line of the bottom; unpin otherwise.
   const handleStreamScroll = () => {
@@ -315,7 +372,11 @@ const RecordingOverlay: React.FC = () => {
   const listeningRow = (showTimer: boolean, showCancel: boolean) => (
     <div className="sbase">
       <div className="sbase-l">
-        <span className={`sdot ${captureReady ? "ready" : "arming"}`} />
+        <MicGlyph
+          className={`smic ${captureReady ? "ready" : "arming"} ${
+            casual ? "casual" : ""
+          }`}
+        />
       </div>
       {waveform}
       <div className="sbase-r">
@@ -443,7 +504,9 @@ const RecordingOverlay: React.FC = () => {
     >
       {noticeProbe}
       <div
-        className={`scard compact ${working && isVisible ? "cworking" : ""} ${noticeClass}`}
+        className={`scard compact ${working && isVisible ? "cworking" : ""} ${
+          casual ? "casual" : ""
+        } ${noticeClass}`}
         style={shownNotice ? { width: noticeWidth } : undefined}
         onClick={dismissNotice}
       >
