@@ -1,0 +1,22 @@
+name: "Casual Mac Build"
+
+# Builds the Apple Silicon Mac app automatically on every push to the
+# casual-style branch, so no manual "Run workflow" click is needed.
+on:
+  push:
+    branches: [casual-style]
+  workflow_dispatch:
+
+jobs:
+  mac:
+    permissions:
+      contents: write
+    uses: ./.github/workflows/build.yml
+    with:
+      platform: "macos-26"
+      target: "aarch64-apple-darwin"
+      build-args: "--target aarch64-apple-darwin"
+      sign-binaries: false
+      asset-prefix: "handy-casual"
+      upload-artifacts: true
+    secrets: inherit
