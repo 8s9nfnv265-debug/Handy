@@ -20,3 +20,18 @@ jobs:
       asset-prefix: "handy-casual"
       upload-artifacts: true
     secrets: inherit
+
+  # Same Apple Silicon app, built on GitHub's Intel Macs, which are usually
+  # free when the Apple Silicon ones are busy.
+  mac-on-intel:
+    permissions:
+      contents: write
+    uses: ./.github/workflows/build.yml
+    with:
+      platform: "macos-15-intel"
+      target: "aarch64-apple-darwin"
+      build-args: "--target aarch64-apple-darwin"
+      sign-binaries: false
+      asset-prefix: "handy-casual-intel-built"
+      upload-artifacts: true
+    secrets: inherit
