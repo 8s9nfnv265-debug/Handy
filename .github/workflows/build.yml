@@ -451,7 +451,19 @@ jobs:
           chmod +x "$tools_dir/linuxdeploy-${arch}.AppImage"
           "$tools_dir/linuxdeploy-${arch}.AppImage" --appimage-extract-and-run --version
 
+      # Unsigned Mac builds (the casual fork) must not see any APPLE_* or
+      # TAURI_SIGNING_* variables at all: an empty APPLE_CERTIFICATE still
+      # makes the bundler try to import a certificate and fail.
+      - name: Build with Tauri (unsigned Mac)
+        if: ${{ !inputs.sign-binaries && contains(inputs.platform, 'macos') }}
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          args: ${{ inputs.build-args }}
+
       - name: Build with Tauri
+        if: ${{ inputs.sign-binaries || !contains(inputs.platform, 'macos') }}
         uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
