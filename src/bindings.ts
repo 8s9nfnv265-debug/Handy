@@ -1085,6 +1085,17 @@ async setCasualApps(apps: StyleApp[]) : Promise<Result<null, string>> {
  */
 async listRunningApps() : Promise<StyleApp[]> {
     return await TAURI_INVOKE("list_running_apps");
+},
+/**
+ * Turns the formal polish on or off.
+ */
+async setFormalPolish(enabled: boolean) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("set_formal_polish", { enabled }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
 }
 }
 
@@ -1212,7 +1223,11 @@ style_mode?: StyleMode;
 /**
  * Apps where dictation comes out casual in Auto mode.
  */
-casual_apps?: StyleApp[] }
+casual_apps?: StyleApp[]; 
+/**
+ * Tidy formal dictations with Apple Intelligence (words never change).
+ */
+formal_polish?: boolean }
 export type AudioDevice = { index: string; name: string; is_default: boolean }
 export type AutoSubmitKey = "enter" | "ctrl_enter" | "cmd_enter"
 export type AutoUnavailableReason = 

@@ -919,6 +919,10 @@
         "placeholder": "Choose an open app",
         "empty": "No apps yet. Discord and Telegram are added by default.",
         "remove": "Remove"
+      },
+      "polish": {
+        "label": "Polish Formal Dictation",
+        "description": "Uses Apple Intelligence on your Mac to fix punctuation and drop filler words like um and uh. Your words are never added or changed; if they would be, the plain transcript is pasted instead. Needs Apple Intelligence turned on."
       }
     }
   },

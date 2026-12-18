@@ -11,6 +11,7 @@ pub mod cli;
 mod clipboard;
 mod commands;
 pub mod engine_supervisor;
+mod formal_polish;
 mod helpers;
 mod input;
 mod language_detection;
@@ -745,6 +746,7 @@ pub fn run(cli_args: CliArgs) {
             casual_style::set_style_mode,
             casual_style::set_casual_apps,
             casual_style::list_running_apps,
+            formal_polish::set_formal_polish,
             shortcut::change_lazy_stream_close_setting,
             shortcut::change_vad_enabled_setting,
             shortcut::change_long_form_chunking_setting,

@@ -92,6 +92,7 @@ const settingUpdaters: {
 } = {
   style_mode: (value) => commands.setStyleMode(value as StyleMode),
   casual_apps: (value) => commands.setCasualApps(value as StyleApp[]),
+  formal_polish: (value) => commands.setFormalPolish(value as boolean),
   always_on_microphone: (value) =>
     commands.updateMicrophoneMode(value as boolean),
   audio_feedback: (value) =>

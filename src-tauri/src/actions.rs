@@ -887,8 +887,12 @@ impl ShortcutAction for TranscribeAction {
                             }
 
                             // Casual style rewrites only what gets pasted.
+                            // Formal dictations get an Apple Intelligence polish
+                            // unless the user already ran their own cleanup.
                             let styled_text = if casual {
                                 crate::casual_style::to_casual(&processed.final_text)
+                            } else if !post_process && get_settings(&ah).formal_polish {
+                                crate::formal_polish::polish(processed.final_text).await
                             } else {
                                 processed.final_text
                             };

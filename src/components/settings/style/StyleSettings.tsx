@@ -62,6 +62,15 @@ export const StyleSettings: React.FC = () => {
           grouped={true}
         />
         <ShortcutInput shortcutId="toggle_casual" grouped={true} />
+        <ToggleSwitch
+          checked={getSetting("formal_polish") ?? true}
+          onChange={(on) => updateSetting("formal_polish", on)}
+          isUpdating={isUpdating("formal_polish")}
+          label={t("settings.style.polish.label")}
+          description={t("settings.style.polish.description")}
+          descriptionMode="tooltip"
+          grouped={true}
+        />
       </SettingsGroup>
 
       <SettingsGroup title={t("settings.style.apps.title")}>

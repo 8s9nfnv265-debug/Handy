@@ -87,6 +87,10 @@ pub struct ShortcutBinding {
     pub current_binding: String,
 }
 
+fn default_true() -> bool {
+    true
+}
+
 /// How the dictation style is chosen (see `casual_style`).
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, Default, PartialEq, Eq, Type)]
 #[serde(rename_all = "snake_case")]
@@ -596,6 +600,9 @@ pub struct AppSettings {
     /// Apps where dictation comes out casual in Auto mode.
     #[serde(default = "crate::casual_style::default_casual_apps")]
     pub casual_apps: Vec<StyleApp>,
+    /// Tidy formal dictations with Apple Intelligence (words never change).
+    #[serde(default = "default_true")]
+    pub formal_polish: bool,
 }
 
 fn default_model() -> String {
@@ -1112,6 +1119,7 @@ pub fn get_default_settings() -> AppSettings {
         overlay_style: default_overlay_style(),
         style_mode: StyleMode::default(),
         casual_apps: crate::casual_style::default_casual_apps(),
+        formal_polish: true,
     }
 }
 
